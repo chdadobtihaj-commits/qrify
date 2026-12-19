@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QRIFY - مولد QR Code</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg,#111827,#312e81,#6d28d9);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 460px;
+  background: white;
+  color: #171717;
+  padding: 30px 22px;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 20px 60px #0005;
+}
+
+.logo {
+  font-size: 34px;
+  font-weight: 900;
+  color: #6d28d9;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #777;
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  font-size: 15px;
+  direction: ltr;
+  outline: none;
+  margin-bottom: 14px;
+}
+
+input:focus {
+  border-color: #7c3aed;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #6d28d9;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+button:hover {
+  background: #5b21b6;
+}
+
+#result {
+  margin-top: 22px;
+  display: none;
+}
+
+#qrcode {
+  display: flex;
+  justify-content: center;
+  padding: 15px;
+  background: white;
+  border-radius: 15px;
+  width: fit-content;
+  margin: auto;
+}
+
+#message {
+  color: #dc2626;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.footer {
+  color: #999;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">QRIFY</div>
+
+  <p class="subtitle">
+    حوّل أي رابط إلى QR Code في ثوانٍ!
+    <br>
+    سريع، بسيط ومجاني.
+  </p>
+
+  <input
+    type="url"
+    id="url"
+    placeholder="https://example.com"
+    autocomplete="url"
+  >
+
+  <button onclick="generateQR()">
+    إنشاء QR Code
+  </button>
+
+  <p id="message" role="alert"></p>
+
+  <div id="result">
+    <h3 style="margin-bottom:15px;">رمز QR الخاص بك</h3>
+
+    <div id="qrcode"></div>
+
+    <br>
+
+    <button onclick="downloadQR()">
+      تحميل QR Code PNG
+    </button>
+  </div>
+
+  <div class="footer">
+    © 2026 QRIFY - جميع الحقوق محفوظة
+  </div>
+
+</div>
+
+<script>
+let qr = null;
+
+function generateQR() {
+  const input = document.getElementById("url");
+  const message = document.getElementById("message");
+  const result = document.getElementById("result");
+  const qrBox = document.getElementById("qrcode");
+
+  let value = input.value.trim();
+
+  message.textContent = "";
+  result.style.display = "none";
+
+  if (!value) {
+    message.textContent = "الرجاء إدخال رابط أولاً.";
+    return;
+  }
+
+  try {
+    const parsed = new URL(value);
+
+    if (!["http:", "https:"].includes(parsed.protocol)) {
+      throw new Error("Invalid protocol");
+    }
+  } catch (error) {
+    message.textContent = "أدخل رابطاً صحيحاً يبدأ بـ https:// أو http://";
+    return;
+  }
+
+  if (typeof QRCode === "undefined") {
+    message.textContent = "تعذر تحميل مكتبة QR. تحقق من اتصال الإنترنت.";
+    return;
+  }
+
+  qrBox.innerHTML = "";
+
+  qr = new QRCode(qrBox, {
+    text: value,
+    width: 220,
+    height: 220,
+    colorDark: "#111111",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  result.style.display = "block";
+}
+
+function downloadQR() {
+  const qrBox = document.getElementById("qrcode");
+  const canvas = qrBox.querySelector("canvas");
+
+  if (canvas) {
+    const link = document.createElement("a");
+    link.download = "QRIFY-code.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    return;
+  }
+
+  const img = qrBox.querySelector("img");
+
+  if (img && img.complete) {
+    const canvas2 = document.createElement("canvas");
+    canvas2.width = img.naturalWidth;
+    canvas2.height = img.naturalHeight;
+
+    const ctx = canvas2.getContext("2d");
+    ctx.drawImage(img, 0, 0);
+
+    const link = document.createElement("a");
+    link.download = "QRIFY-code.png";
+    link.href = canvas2.toDataURL("image/png");
+    link.click();
+  }
+}
+</script>
+
+</body>
+</html>
