@@ -3,234 +3,518 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QRIFY - مولد QR Code</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111126">
+<meta name="description" content="QRIFY - أنشئ رموز QR مخصصة مجاناً. غيّر الألوان وأضف شعارك وحمّل رمزك بجودة عالية.">
+<meta property="og:title" content="QRIFY - مولد QR Code">
+<meta property="og:description" content="أنشئ رمز QR الخاص بك، خصص ألوانه وأضف شعارك مجاناً.">
+<title>QRIFY - مولد QR Code الاحترافي</title>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#0c0c1c;
+--panel:#17172b;
+--purple:#8b5cf6;
+--text:#f8f7ff;
+--muted:#aaa8c0;
 }
-
-body {
-  min-height: 100vh;
-  background: linear-gradient(135deg,#111827,#312e81,#6d28d9);
-  color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+body{
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+min-height:100vh;
 }
-
-.container {
-  width: 100%;
-  max-width: 460px;
-  background: white;
-  color: #171717;
-  padding: 30px 22px;
-  border-radius: 24px;
-  text-align: center;
-  box-shadow: 0 20px 60px #0005;
+header{
+padding:20px 6%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #ffffff13;
 }
-
-.logo {
-  font-size: 34px;
-  font-weight: 900;
-  color: #6d28d9;
-  margin-bottom: 10px;
+.logo{
+font-size:29px;
+font-weight:900;
+color:#a78bfa;
+letter-spacing:1px;
 }
-
-.subtitle {
-  color: #777;
-  margin-bottom: 28px;
-  line-height: 1.7;
+.logo span{color:white}
+.header-tag{
+font-size:12px;
+color:#c4b5fd;
+border:1px solid #8b5cf655;
+padding:8px 13px;
+border-radius:30px;
 }
-
-input {
-  width: 100%;
-  padding: 16px;
-  border: 2px solid #e5e7eb;
-  border-radius: 12px;
-  font-size: 15px;
-  direction: ltr;
-  outline: none;
-  margin-bottom: 14px;
+.hero{
+text-align:center;
+padding:45px 15px 30px;
 }
-
-input:focus {
-  border-color: #7c3aed;
+.hero h1{
+font-size:clamp(29px,6vw,46px);
+margin-bottom:13px;
 }
-
-button {
-  width: 100%;
-  padding: 15px;
-  border: none;
-  border-radius: 12px;
-  background: #6d28d9;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-bottom: 10px;
+.hero h1 span{color:#a78bfa}
+.hero p{
+color:var(--muted);
+line-height:1.9;
+max-width:600px;
+margin:auto;
 }
-
-button:hover {
-  background: #5b21b6;
+.main{
+width:92%;
+max-width:1000px;
+margin:10px auto 55px;
+display:grid;
+grid-template-columns:1.2fr .8fr;
+gap:20px;
 }
-
-#result {
-  margin-top: 22px;
-  display: none;
+.panel{
+background:var(--panel);
+border:1px solid #ffffff13;
+border-radius:19px;
+padding:24px;
 }
-
-#qrcode {
-  display: flex;
-  justify-content: center;
-  padding: 15px;
-  background: white;
-  border-radius: 15px;
-  width: fit-content;
-  margin: auto;
+.panel h2{
+font-size:19px;
+margin-bottom:20px;
 }
-
-#message {
-  color: #dc2626;
-  margin-top: 10px;
-  font-size: 14px;
+.field{margin-bottom:19px}
+label{
+display:block;
+font-size:14px;
+margin-bottom:9px;
+color:#e7e4f5;
 }
-
-.footer {
-  color: #999;
-  font-size: 12px;
-  margin-top: 25px;
+input[type="url"],input[type="text"]{
+width:100%;
+padding:14px;
+border-radius:11px;
+border:1px solid #ffffff20;
+background:#101020;
+color:white;
+font-size:14px;
+outline:none;
+direction:ltr;
+}
+input:focus{border-color:var(--purple)}
+.colors{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+.color-box{
+background:#101020;
+border:1px solid #ffffff15;
+border-radius:12px;
+padding:12px;
+display:flex;
+align-items:center;
+gap:10px;
+}
+input[type="color"]{
+width:43px;
+height:35px;
+border:0;
+background:none;
+cursor:pointer;
+}
+.color-box span{font-size:12px}
+.upload{
+border:1px dashed #8b5cf6;
+padding:17px;
+border-radius:12px;
+text-align:center;
+background:#8b5cf60b;
+}
+input[type="file"]{
+width:100%;
+font-size:12px;
+color:#ccc;
+}
+input[type="range"]{
+width:100%;
+accent-color:var(--purple);
+}
+.primary{
+width:100%;
+padding:16px;
+border:0;
+border-radius:12px;
+background:linear-gradient(100deg,#7c3aed,#a78bfa);
+color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+margin-top:5px;
+}
+.primary:hover{filter:brightness(1.12)}
+.secondary{
+width:100%;
+padding:14px;
+border:1px solid #8b5cf6;
+border-radius:11px;
+background:transparent;
+color:white;
+font-weight:bold;
+cursor:pointer;
+margin-top:12px;
+}
+.preview{
+text-align:center;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+min-height:370px;
+}
+.qr-paper{
+background:white;
+padding:18px;
+border-radius:16px;
+min-width:250px;
+min-height:250px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+#qrcode{line-height:0}
+#qrcode canvas{max-width:100%;height:auto}
+.empty{
+color:#777;
+font-size:13px;
+line-height:2;
+}
+.status{
+color:#fca5a5;
+font-size:13px;
+margin:12px 0;
+}
+.features{
+max-width:1000px;
+width:92%;
+margin:0 auto 55px;
+}
+.features h2{text-align:center;margin-bottom:25px}
+.feature-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+.feature{
+background:var(--panel);
+border:1px solid #ffffff12;
+padding:22px 12px;
+border-radius:15px;
+text-align:center;
+}
+.feature .emoji{font-size:27px}
+.feature h3{font-size:15px;margin:12px 0}
+.feature p{color:var(--muted);font-size:12px;line-height:1.8}
+footer{
+border-top:1px solid #ffffff13;
+padding:25px;
+text-align:center;
+color:#999;
+font-size:12px;
+line-height:2;
+}
+@media(max-width:700px){
+.main{grid-template-columns:1fr}
+.feature-grid{grid-template-columns:1fr}
+.preview{min-height:300px}
+header{padding:16px 5%}
+.panel{padding:19px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<header>
+<div class="logo">QR<span>IFY</span></div>
+<div class="header-tag">FREE QR GENERATOR</div>
+</header>
 
-  <div class="logo">QRIFY</div>
+<section class="hero">
+<h1>أنشئ رمز <span>QR</span> الخاص بك</h1>
+<p>
+حوّل روابطك إلى رموز QR احترافية.
+خصص الألوان، أضف شعارك، وحمّل تصميمك بسهولة ومجاناً.
+</p>
+</section>
 
-  <p class="subtitle">
-    حوّل أي رابط إلى QR Code في ثوانٍ!
-    <br>
-    سريع، بسيط ومجاني.
-  </p>
+<main class="main">
 
-  <input
-    type="url"
-    id="url"
-    placeholder="https://example.com"
-    autocomplete="url"
-  >
+<section class="panel">
+<h2>⚙️ تخصيص رمز QR</h2>
 
-  <button onclick="generateQR()">
-    إنشاء QR Code
-  </button>
-
-  <p id="message" role="alert"></p>
-
-  <div id="result">
-    <h3 style="margin-bottom:15px;">رمز QR الخاص بك</h3>
-
-    <div id="qrcode"></div>
-
-    <br>
-
-    <button onclick="downloadQR()">
-      تحميل QR Code PNG
-    </button>
-  </div>
-
-  <div class="footer">
-    © 2026 QRIFY - جميع الحقوق محفوظة
-  </div>
-
+<div class="field">
+<label for="url">الرابط الذي تريد تحويله</label>
+<input type="url" id="url"
+placeholder="https://example.com"
+autocomplete="url">
 </div>
 
+<div class="field">
+<label>🎨 ألوان الرمز</label>
+<div class="colors">
+<div class="color-box">
+<input type="color" id="foreground" value="#111111">
+<span>لون QR</span>
+</div>
+<div class="color-box">
+<input type="color" id="background" value="#ffffff">
+<span>لون الخلفية</span>
+</div>
+</div>
+</div>
+
+<div class="field">
+<label for="size">📐 حجم الرمز: <span id="sizeValue">260</span>px</label>
+<input type="range" id="size" min="160" max="400" step="20" value="260">
+</div>
+
+<div class="field">
+<label for="logoFile">🖼️ إضافة شعار وسط QR</label>
+<div class="upload">
+<input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp">
+<p style="font-size:11px;color:#aaa;margin-top:9px">
+اختر صورة من هاتفك لإضافتها في وسط الرمز.
+</p>
+</div>
+</div>
+
+<button class="primary" id="generate">إنشاء QR Code</button>
+
+<p class="status" id="status" role="alert" aria-live="polite"></p>
+
+</section>
+
+<section class="panel preview">
+<h2>معاينة التصميم</h2>
+
+<div class="qr-paper" id="paper">
+<div id="qrcode">
+<p class="empty">سيظهر QR Code هنا بعد إنشائه</p>
+</div>
+</div>
+
+<button class="secondary" id="download" disabled>
+⬇️ تحميل QR Code PNG
+</button>
+
+</section>
+</main>
+
+<section class="features">
+<h2>لماذا QRIFY؟</h2>
+<div class="feature-grid">
+
+<div class="feature">
+<div class="emoji">⚡</div>
+<h3>سريع وسهل</h3>
+<p>أنشئ رمز QR في ثوانٍ قليلة.</p>
+</div>
+
+<div class="feature">
+<div class="emoji">🎨</div>
+<h3>تخصيص الألوان</h3>
+<p>اختر الألوان التي تناسب علامتك.</p>
+</div>
+
+<div class="feature">
+<div class="emoji">🖼️</div>
+<h3>إضافة شعارك</h3>
+<p>ضع شعارك داخل رمز QR الخاص بك.</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+<strong style="color:#a78bfa">QRIFY</strong>
+<br>
+مولد رموز QR المجاني
+<br>
+© 2026 QRIFY. All rights reserved.
+</footer>
+
 <script>
-let qr = null;
+const $ = id => document.getElementById(id);
+
+let logoImage = null;
+let currentCanvas = null;
+
+$("size").addEventListener("input", () => {
+$("sizeValue").textContent = $("size").value;
+});
+
+$("logoFile").addEventListener("change", event => {
+const file = event.target.files[0];
+logoImage = null;
+
+if (!file) return;
+
+if (!["image/png","image/jpeg","image/webp"].includes(file.type)) {
+$("status").textContent = "اختر صورة PNG أو JPG أو WEBP.";
+event.target.value = "";
+return;
+}
+
+if (file.size > 3 * 1024 * 1024) {
+$("status").textContent = "حجم الشعار يجب ألا يتجاوز 3 ميغابايت.";
+event.target.value = "";
+return;
+}
+
+const reader = new FileReader();
+
+reader.onload = () => {
+const img = new Image();
+
+img.onload = () => {
+logoImage = img;
+$("status").textContent = "تم تحميل الشعار بنجاح.";
+};
+
+img.onerror = () => {
+$("status").textContent = "تعذر قراءة الصورة.";
+};
+
+img.src = reader.result;
+};
+
+reader.onerror = () => {
+$("status").textContent = "تعذر تحميل الصورة.";
+};
+
+reader.readAsDataURL(file);
+});
 
 function generateQR() {
-  const input = document.getElementById("url");
-  const message = document.getElementById("message");
-  const result = document.getElementById("result");
-  const qrBox = document.getElementById("qrcode");
+const value = $("url").value.trim();
+const box = $("qrcode");
+const status = $("status");
 
-  let value = input.value.trim();
+status.textContent = "";
+$("download").disabled = true;
+currentCanvas = null;
 
-  message.textContent = "";
-  result.style.display = "none";
-
-  if (!value) {
-    message.textContent = "الرجاء إدخال رابط أولاً.";
-    return;
-  }
-
-  try {
-    const parsed = new URL(value);
-
-    if (!["http:", "https:"].includes(parsed.protocol)) {
-      throw new Error("Invalid protocol");
-    }
-  } catch (error) {
-    message.textContent = "أدخل رابطاً صحيحاً يبدأ بـ https:// أو http://";
-    return;
-  }
-
-  if (typeof QRCode === "undefined") {
-    message.textContent = "تعذر تحميل مكتبة QR. تحقق من اتصال الإنترنت.";
-    return;
-  }
-
-  qrBox.innerHTML = "";
-
-  qr = new QRCode(qrBox, {
-    text: value,
-    width: 220,
-    height: 220,
-    colorDark: "#111111",
-    colorLight: "#ffffff",
-    correctLevel: QRCode.CorrectLevel.H
-  });
-
-  result.style.display = "block";
+if (!value) {
+status.textContent = "أدخل رابطاً أولاً.";
+return;
 }
 
-function downloadQR() {
-  const qrBox = document.getElementById("qrcode");
-  const canvas = qrBox.querySelector("canvas");
+let parsed;
 
-  if (canvas) {
-    const link = document.createElement("a");
-    link.download = "QRIFY-code.png";
-    link.href = canvas.toDataURL("image/png");
-    link.click();
-    return;
-  }
-
-  const img = qrBox.querySelector("img");
-
-  if (img && img.complete) {
-    const canvas2 = document.createElement("canvas");
-    canvas2.width = img.naturalWidth;
-    canvas2.height = img.naturalHeight;
-
-    const ctx = canvas2.getContext("2d");
-    ctx.drawImage(img, 0, 0);
-
-    const link = document.createElement("a");
-    link.download = "QRIFY-code.png";
-    link.href = canvas2.toDataURL("image/png");
-    link.click();
-  }
+try {
+parsed = new URL(value);
+if (!["https:","http:"].includes(parsed.protocol)) throw Error();
+} catch {
+status.textContent = "الرابط غير صحيح. استخدم https:// أو http://";
+return;
 }
+
+if (typeof QRCode === "undefined") {
+status.textContent = "مكتبة QR غير متاحة. تحقق من اتصال الإنترنت.";
+return;
+}
+
+const size = Number($("size").value);
+const fg = $("foreground").value;
+const bg = $("background").value;
+
+box.innerHTML = "";
+
+const temp = document.createElement("div");
+
+new QRCode(temp, {
+text: parsed.href,
+width: size,
+height: size,
+colorDark: fg,
+colorLight: bg,
+correctLevel: QRCode.CorrectLevel.H
+});
+
+const sourceCanvas = temp.querySelector("canvas");
+
+if (!sourceCanvas) {
+status.textContent = "تعذر إنشاء الرمز. حاول مجدداً.";
+return;
+}
+
+const finalCanvas = document.createElement("canvas");
+finalCanvas.width = size;
+finalCanvas.height = size;
+
+const ctx = finalCanvas.getContext("2d");
+
+ctx.fillStyle = bg;
+ctx.fillRect(0, 0, size, size);
+
+ctx.drawImage(sourceCanvas, 0, 0, size, size);
+
+if (logoImage) {
+const logoSize = size * 0.20;
+const x = (size - logoSize) / 2;
+const y = (size - logoSize) / 2;
+const padding = size * 0.025;
+
+ctx.fillStyle = bg;
+ctx.beginPath();
+ctx.roundRect(
+x-padding, y-padding,
+logoSize+padding*2, logoSize+padding*2,
+size*0.025
+);
+ctx.fill();
+
+ctx.save();
+ctx.beginPath();
+ctx.roundRect(x, y, logoSize, logoSize, size*0.02);
+ctx.clip();
+
+const ratio = Math.min(
+logoSize / logoImage.width,
+logoSize / logoImage.height
+);
+
+const w = logoImage.width * ratio;
+const h = logoImage.height * ratio;
+
+ctx.drawImage(
+logoImage,
+x + (logoSize-w)/2,
+y + (logoSize-h)/2,
+w,h
+);
+
+ctx.restore();
+}
+
+box.innerHTML = "";
+box.appendChild(finalCanvas);
+
+currentCanvas = finalCanvas;
+$("download").disabled = false;
+status.textContent = "تم إنشاء رمز QR بنجاح!";
+
+}
+
+$("generate").addEventListener("click", generateQR);
+
+$("download").addEventListener("click", () => {
+if (!currentCanvas) return;
+
+const link = document.createElement("a");
+link.download = "QRIFY-code.png";
+link.href = currentCanvas.toDataURL("image/png");
+link.click();
+});
 </script>
 
 </body>
